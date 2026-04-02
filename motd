@@ -1,1 +1,13 @@
+# .zshrc
 
+### MOTD
+figlet -f small $(networksetup -getcomputername)
+echo -e "System: \t $( sw_vers -productName ) $( sw_vers -productVersion ) $( sw_vers -BuildVersion )"
+#echo -e "CPU: \t\t $( lscpu | grep 'Model name' | cut -f 2 -d ":" | awk '{$1=$1}1' )"
+echo -e "Kernel: \t $( uname -smr )"
+echo -e "Int. IP: \t $( ipconfig getifaddr en0 )"
+echo -e "Ext. IP: \t $( curl -4 ifconfig.me -s )"
+#echo -e "Updates: \t $( apt-get upgrade -s | /usr/bin/grep -P '^\d+ upgraded' | cut -d" " -f1 )"
+echo -e "Uptime: \t $( uptime )"
+echo -e "Datum: \t\t $( date )"
+echo -e "Wetter: \t $(curl -s "wttr.in/Tübingen?format=1") (Tübingen)"
